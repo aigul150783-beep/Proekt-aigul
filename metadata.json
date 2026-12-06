@@ -1,0 +1,6 @@
+{
+  "name": "ВиК Проектировщик | AutoCAD",
+  "description": "Суу менен камсыздоо жана канализация (ВиК) долбоорлоо — Бишкек жана Кыргызстан боюнча",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
