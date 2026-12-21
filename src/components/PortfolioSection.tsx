@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Lang, TRANSLATIONS } from '../i18n/translations';
+import { whatsappUrl } from '../config';
 
 interface PortfolioSectionProps {
   lang: Lang;
@@ -31,7 +32,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ lang }) => {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {t.items.map((item) => {
-            const waUrl = `https://wa.me/996225465572?text=${encodeURIComponent(t.waSimilar(item.title))}`;
+            const waUrl = whatsappUrl(t.waSimilar(item.title));
 
             return (
               <article

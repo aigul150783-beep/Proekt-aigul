@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Lang, TRANSLATIONS } from '../i18n/translations';
+import { whatsappUrl } from '../config';
 
 interface ServicesSectionProps {
   lang: Lang;
@@ -28,8 +29,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ lang }) => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {t.items.map((service) => {
-            const waText = encodeURIComponent(t.waTemplate(service.title));
-            const waUrl = `https://wa.me/996225465572?text=${waText}`;
+            const waUrl = whatsappUrl(t.waTemplate(service.title));
             const isFeatured = 'featured' in service && service.featured;
 
             return (

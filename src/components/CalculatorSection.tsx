@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 import { Calculator, Check, Copy, MessageCircle, RotateCcw } from 'lucide-react';
 import { Lang, TRANSLATIONS } from '../i18n/translations';
+import { formatNumber, whatsappUrl } from '../config';
 
 type ObjectTypeId = 'house' | 'commercial';
 
 const AREA_PRESETS = [80, 120, 180, 250, 350];
 
 function formatSom(amount: number, currency: string): string {
-  return `${amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} ${currency}`;
+  return `${formatNumber(amount)} ${currency}`;
 }
 
 interface CalculatorSectionProps {
@@ -79,7 +80,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({ lang }) =>
       ? `${t.waIntro}\n- ${t.waObject}: ${activeConfig.label}\n- ${t.waArea}: ${validArea} м²\n- ${t.waAddons}: ${addonsText}\n- ${t.waPrice}: ${formatSom(totalCost, t.currency)}.\n${t.waOutro}`
       : t.waFallback;
 
-  const waUrl = `https://wa.me/996225465572?text=${encodeURIComponent(summaryText)}`;
+  const waUrl = whatsappUrl(summaryText);
 
   const handleCopySummary = async () => {
     if (validArea === 0) return;

@@ -12,7 +12,9 @@ export const Header: React.FC<HeaderProps> = ({ lang }) => {
 
   const navLinks = [
     { href: '#advantages', label: t.nav.advantages },
+    { href: '#certificate', label: t.nav.certificate },
     { href: '#services', label: t.nav.services },
+    { href: '#calculator', label: t.nav.calculator },
     { href: '#portfolio', label: t.nav.portfolio },
     { href: '#process', label: t.nav.process },
     { href: '#contact', label: t.nav.contact },
@@ -29,8 +31,8 @@ export const Header: React.FC<HeaderProps> = ({ lang }) => {
           {t.brand}
         </a>
 
-        {/* Zone 2: 5 concise single-line nav links */}
-        <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
+        {/* Zone 2: single-line nav links (desktop, from xl) */}
+        <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-5 text-sm font-medium text-slate-600">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -56,7 +58,7 @@ export const Header: React.FC<HeaderProps> = ({ lang }) => {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? t.closeMenu : t.openMenu}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-200 text-[#0A192F] hover:bg-slate-50 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7]"
+            className="xl:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-200 text-[#0A192F] hover:bg-slate-50 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7]"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -65,7 +67,7 @@ export const Header: React.FC<HeaderProps> = ({ lang }) => {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-slate-200 bg-white">
+        <div className="xl:hidden border-t border-slate-200 bg-white">
           <nav aria-label="Mobile navigation" className="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1">
             {navLinks.map((link) => (
               <a

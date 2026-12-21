@@ -1,6 +1,7 @@
 import React from 'react';
 import { Clock, MessageCircle, Phone, Send } from 'lucide-react';
 import { Lang, TRANSLATIONS } from '../i18n/translations';
+import { CONTACTS, formatPhone, telegramUrl, telUrl, whatsappUrl } from '../config';
 
 interface FooterProps {
   lang: Lang;
@@ -72,25 +73,25 @@ export const Footer: React.FC<FooterProps> = ({ lang, onChangeLang }) => {
             <ul className="space-y-3 text-sm">
               <li>
                 <a
-                  href="tel:+996225465572"
+                  href={telUrl(CONTACTS.mainPhone)}
                   className="inline-flex items-center gap-2.5 text-slate-300 hover:text-white transition-colors"
                 >
                   <Phone className="w-4 h-4 text-[#38BDF8]" aria-hidden="true" />
-                  <span className="font-mono tabular-nums">+996 225 465 572</span>
+                  <span className="font-mono tabular-nums">{formatPhone(CONTACTS.mainPhone)}</span>
                 </a>
               </li>
               <li>
                 <a
-                  href="tel:+996500238883"
+                  href={telUrl(CONTACTS.secondPhone)}
                   className="inline-flex items-center gap-2.5 text-slate-300 hover:text-white transition-colors"
                 >
                   <Phone className="w-4 h-4 text-[#38BDF8]" aria-hidden="true" />
-                  <span className="font-mono tabular-nums">+996 500 238 883</span>
+                  <span className="font-mono tabular-nums">{formatPhone(CONTACTS.secondPhone)}</span>
                 </a>
               </li>
               <li>
                 <a
-                  href="https://wa.me/996225465572"
+                  href={whatsappUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 text-slate-300 hover:text-[#4ADE80] transition-colors"
@@ -101,7 +102,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, onChangeLang }) => {
               </li>
               <li>
                 <a
-                  href="https://t.me/+996225465572"
+                  href={telegramUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 text-slate-300 hover:text-[#38BDF8] transition-colors"
@@ -126,7 +127,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, onChangeLang }) => {
               </li>
               <li>
                 <a href="#certificate" className="text-slate-400 hover:text-white transition-colors">
-                  {t.certLink}
+                  {nav.certificate}
                 </a>
               </li>
               <li>

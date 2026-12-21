@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { CadLayer, HeroSchematic } from './BlueprintSchematic';
 import { Lang, TRANSLATIONS } from '../i18n/translations';
+import { whatsappUrl } from '../config';
 
 interface HeroProps {
   lang: Lang;
@@ -77,7 +78,7 @@ export const Hero: React.FC<HeroProps> = ({ lang, onChangeLang }) => {
 
             <div className="flex flex-wrap items-center gap-4">
               <a
-                href="https://wa.me/996225465572"
+                href={whatsappUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-base font-semibold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16A34A]"
