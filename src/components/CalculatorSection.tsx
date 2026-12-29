@@ -7,6 +7,12 @@ type ObjectTypeId = 'house' | 'commercial';
 
 const AREA_PRESETS = [80, 120, 180, 250, 350];
 
+/** Объекты больше этой площади (м²) считаются индивидуально. */
+const MAX_AREA = 5000;
+
+/** Цифры и один десятичный разделитель (запятая или точка), до двух знаков после него. */
+const AREA_PATTERN = /^\d*(?:[.,]\d{0,2})?$/;
+
 function formatSom(amount: number, currency: string): string {
   return `${formatNumber(amount)} ${currency}`;
 }
@@ -24,11 +30,14 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({ lang }) =>
   const t = TRANSLATIONS[lang].calculator;
   const activeConfig = t.objectTypes.find((item) => item.id === objectType) ?? t.objectTypes[0];
 
-  const parsedArea = Number.parseFloat(areaInput);
-  const validArea =
-    Number.isFinite(parsedArea) && parsedArea > 0 ? Math.min(Math.round(parsedArea), 5000) : 0;
+  // Площадь в том виде, в каком её ввели («120,» → «120»): этот же текст идёт в итог и в сообщение.
+  const areaText = areaInput.replace(/[.,]$/, '');
+  const parsedArea = Number.parseFloat(areaText.replace(',', '.'));
+  const isOverLimit = parsedArea > MAX_AREA;
+  const validArea = parsedArea >= 1 && !isOverLimit ? parsedArea : 0;
 
-  const rawBaseCost = validArea * activeConfig.ratePerSqm;
+  // Считаем в сотых долях м², чтобы округление до сома не зависело от погрешности дробных чисел.
+  const rawBaseCost = Math.round((Math.round(validArea * 100) * activeConfig.ratePerSqm) / 100);
   const baseCost = validArea > 0 ? Math.max(activeConfig.minPrice, rawBaseCost) : 0;
   const isMinApplied = validArea > 0 && rawBaseCost < activeConfig.minPrice;
 
@@ -52,9 +61,13 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({ lang }) =>
 
   const handleNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value;
-    if (val === '' || /^\d{0,4}$/.test(val)) {
-      setAreaInput(val);
+    if (AREA_PATTERN.test(val)) {
+      setAreaInput(val.replace(/^0+(?=\d)/, ''));
     }
+  };
+
+  const handleNumberBlur = () => {
+    setAreaInput(areaText);
   };
 
   const toggleAddon = (id: string) => {
@@ -77,7 +90,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({ lang }) =>
 
   const summaryText =
     validArea > 0
-      ? `${t.waIntro}\n- ${t.waObject}: ${activeConfig.label}\n- ${t.waArea}: ${validArea} м²\n- ${t.waAddons}: ${addonsText}\n- ${t.waPrice}: ${formatSom(totalCost, t.currency)}.\n${t.waOutro}`
+      ? `${t.waIntro}\n- ${t.waObject}: ${activeConfig.label}\n- ${t.waArea}: ${areaText} м²\n- ${t.waAddons}: ${addonsText}\n- ${t.waPrice}: ${formatSom(totalCost, t.currency)}.\n${t.waOutro}`
       : t.waFallback;
 
   const waUrl = whatsappUrl(summaryText);
@@ -165,9 +178,10 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({ lang }) =>
                   <input
                     id="area-sqm"
                     type="text"
-                    inputMode="numeric"
+                    inputMode="decimal"
                     value={areaInput}
                     onChange={handleNumberChange}
+                    onBlur={handleNumberBlur}
                     placeholder={t.areaPlaceholder}
                     className="w-full h-12 px-4 pr-14 text-lg font-mono font-bold text-[#0A192F] bg-[#F8FAFC] border border-slate-300 rounded-lg focus:outline-none focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 tabular-nums"
                   />
@@ -177,7 +191,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({ lang }) =>
                 </div>
                 {validArea === 0 && (
                   <p className="mt-2 text-xs text-amber-700 font-medium">
-                    {t.areaError}
+                    {isOverLimit ? t.areaOverLimit : t.areaError}
                   </p>
                 )}
               </div>
@@ -190,7 +204,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({ lang }) =>
                   min={40}
                   max={600}
                   step={5}
-                  value={Math.min(Math.max(validArea || 40, 40), 600)}
+                  value={isOverLimit ? 600 : Math.min(Math.max(validArea || 40, 40), 600)}
                   onChange={handleSliderChange}
                   className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#0284C7]"
                 />
@@ -276,9 +290,13 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({ lang }) =>
                 <span className="block text-sm text-slate-300 mb-1.5">
                   {t.resultTotalLabel}
                 </span>
-                <div className="font-mono text-3xl sm:text-4xl font-extrabold text-white tabular-nums tracking-tight">
-                  {validArea > 0 ? formatSom(totalCost, t.currency) : '—'}
-                </div>
+                {isOverLimit ? (
+                  <p className="text-lg font-semibold text-white">{t.areaOverLimit}</p>
+                ) : (
+                  <div className="font-mono text-3xl sm:text-4xl font-extrabold text-white tabular-nums tracking-tight">
+                    {validArea > 0 ? formatSom(totalCost, t.currency) : '—'}
+                  </div>
+                )}
                 {isMinApplied && (
                   <p className="mt-2 text-xs text-[#38BDF8]">
                     {t.minNotice(formatSom(activeConfig.minPrice, t.currency))}
@@ -296,7 +314,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({ lang }) =>
                 <div className="flex items-center justify-between gap-4">
                   <dt className="text-slate-400">{t.summaryRows.area}</dt>
                   <dd className="font-mono font-semibold text-white tabular-nums">
-                    {validArea > 0 ? `${validArea} м²` : '—'}
+                    {validArea > 0 ? `${areaText} м²` : '—'}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-4">
@@ -305,7 +323,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({ lang }) =>
                     {validArea > 0 ? formatSom(baseCost, t.currency) : '—'}
                   </dd>
                 </div>
-                {addonsCost > 0 && (
+                {addonsCost > 0 && !isOverLimit && (
                   <div className="flex items-center justify-between gap-4">
                     <dt className="text-slate-400">{t.summaryRows.addons}</dt>
                     <dd className="font-mono font-semibold text-[#38BDF8] tabular-nums">

@@ -81,9 +81,9 @@ export const Hero: React.FC<HeroProps> = ({ lang, onChangeLang }) => {
                 href={whatsappUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-base font-semibold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16A34A]"
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-base font-semibold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-lg transition-colors duration-150 max-w-full text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16A34A]"
               >
-                <MessageCircle className="w-5 h-5" aria-hidden="true" />
+                <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
                 <span>{t.whatsappCta}</span>
               </a>
 
