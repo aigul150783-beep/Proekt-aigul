@@ -269,6 +269,12 @@ export const TRANSLATIONS = {
       copyright: 'Керимбекова Айгул Бекбоевна · ВиК Проектировщик | AutoCAD.',
       location: 'Бишкек · Кыргызстан',
     },
+    ticker: {
+      label: 'НБКРдин расмий курсу,',
+      som: 'сом',
+      ariaLabel: 'Валюта курстары',
+      names: { USD: 'АКШ доллары', EUR: 'евро', RUB: 'орус рубли', KZT: 'казак теңгеси', CNY: 'кытай юаны' },
+    },
     payment: {
       kicker: 'Төлөм',
       title: 'QR-код аркылуу төлөө',
@@ -576,6 +582,12 @@ export const TRANSLATIONS = {
       certLink: 'Сертификат',
       copyright: 'Керимбекова Айгул Бекбоевна · ВиК Проектировщик | AutoCAD.',
       location: 'Бишкек · Кыргызстан',
+    },
+    ticker: {
+      label: 'Официальный курс НБКР на',
+      som: 'сом',
+      ariaLabel: 'Курсы валют',
+      names: { USD: 'доллар США', EUR: 'евро', RUB: 'российский рубль', KZT: 'казахский тенге', CNY: 'китайский юань' },
     },
     payment: {
       kicker: 'Оплата',

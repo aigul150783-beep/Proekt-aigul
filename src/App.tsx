@@ -4,6 +4,7 @@
  */
 
 import { useEffect, useState } from 'react';
+import { CurrencyTicker } from './components/CurrencyTicker';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { AdvantagesSection } from './components/AdvantagesSection';
@@ -40,6 +41,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0A192F]">
+      <CurrencyTicker lang={lang} />
       <Header lang={lang} />
       <main className="flex-1">
         <Hero lang={lang} onChangeLang={setLang} />

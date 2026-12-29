@@ -49,3 +49,30 @@
     scroll-behavior: auto;
   }
 }
+
+/* Бегущая строка курсов валют */
+@keyframes currency-ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.currency-ticker__track {
+  animation: currency-ticker-scroll 45s linear infinite;
+}
+
+.currency-ticker:hover .currency-ticker__track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .currency-ticker {
+    overflow-x: auto;
+  }
+  .currency-ticker__track {
+    animation: none;
+  }
+}
