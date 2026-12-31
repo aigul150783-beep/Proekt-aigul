@@ -13,6 +13,7 @@ import { ServicesSection } from './components/ServicesSection';
 import { CalculatorSection } from './components/CalculatorSection';
 import { PortfolioSection } from './components/PortfolioSection';
 import { ProcessSection } from './components/ProcessSection';
+import { LeadForm } from './components/LeadForm';
 import { PaymentSection } from './components/PaymentSection';
 import { Footer } from './components/Footer';
 import { Lang, TRANSLATIONS } from './i18n/translations';
@@ -51,6 +52,7 @@ export default function App() {
         <CalculatorSection lang={lang} />
         <PortfolioSection lang={lang} />
         <ProcessSection lang={lang} />
+        <LeadForm lang={lang} />
         <PaymentSection lang={lang} />
       </main>
       <Footer lang={lang} onChangeLang={setLang} />

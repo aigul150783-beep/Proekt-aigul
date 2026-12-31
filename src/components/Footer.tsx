@@ -151,6 +151,11 @@ export const Footer: React.FC<FooterProps> = ({ lang, onChangeLang }) => {
                 </a>
               </li>
               <li>
+                <a href="#lead" className="text-slate-400 hover:text-white transition-colors">
+                  {nav.lead}
+                </a>
+              </li>
+              <li>
                 <a href="#payment" className="text-slate-400 hover:text-white transition-colors">
                   {nav.payment}
                 </a>

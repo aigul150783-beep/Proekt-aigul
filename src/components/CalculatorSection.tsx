@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Calculator, Check, Copy, MessageCircle, RotateCcw } from 'lucide-react';
+import { Calculator, Check, Copy, MessageCircle, RotateCcw, Send } from 'lucide-react';
 import { Lang, TRANSLATIONS } from '../i18n/translations';
 import { formatNumber, whatsappUrl } from '../config';
+import { ESTIMATE_EVENT, EstimateDetail } from './LeadForm';
 
 type ObjectTypeId = 'house' | 'commercial';
 
@@ -81,6 +82,16 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({ lang }) =>
       : t.waFallback;
 
   const waUrl = whatsappUrl(summaryText);
+
+  const handleSendLead = () => {
+    if (validArea === 0) return;
+    window.dispatchEvent(
+      new CustomEvent<EstimateDetail>(ESTIMATE_EVENT, {
+        detail: { objectType: activeConfig.label, area: validArea, summary: summaryText },
+      })
+    );
+    document.getElementById('lead')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   const handleCopySummary = async () => {
     if (validArea === 0) return;
@@ -357,6 +368,16 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({ lang }) =>
                 <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
                 <span>{t.sendWa}</span>
               </a>
+
+              <button
+                type="button"
+                onClick={handleSendLead}
+                disabled={validArea === 0}
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-transparent hover:bg-[#112240] disabled:opacity-50 border border-[#38BDF8]/60 rounded-lg transition-colors duration-150"
+              >
+                <Send className="w-4 h-4 text-[#38BDF8]" aria-hidden="true" />
+                <span>{t.sendLead}</span>
+              </button>
             </div>
           </div>
         </div>
